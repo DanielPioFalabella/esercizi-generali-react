@@ -1,0 +1,178 @@
+/* DEBUG */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* HEADER */
+.header-container {
+    height: 80px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+    background-color: rgb(210, 234, 255);
+    margin-bottom: 10px;
+    padding: 0px 20px;
+}
+
+.link-header {
+  text-decoration: none;
+  color: inherit;
+  font-weight: 600;
+}
+
+body {
+    background-color: aliceblue;
+}
+
+/* BTN */
+.btn {
+    padding: 6px 12px;
+    margin: 5px;
+    border-radius: 1000px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-cerca, .btn-aggiungi {
+    background-color: rgb(0, 102, 255);
+    color: rgb(255, 255, 255);
+    font-weight: 600;
+}
+
+.btn-remove {
+    background-color: rgb(255, 234, 234);
+    color: rgb(255, 0, 0);
+    border: 1px solid red;
+    font-weight: 600;
+}
+
+.btn-remove:hover {
+    background-color: rgb(255, 0, 0);
+    color: white;
+}
+
+.btn-completato {
+    background-color: rgb(224, 255, 241);
+    color: rgb(0, 172, 95);
+    border: 1px solid rgb(0, 172, 95);
+    font-weight: 600;
+}
+
+.btn-completato:hover {
+    background-color: rgb(0, 172, 95);
+    color: white;
+}
+
+.btn-modify {
+    background-color: rgb(225, 225, 225);
+    color: rgb(90, 90, 90);
+    border: 1px solid rgb(90, 90, 90);
+    font-weight: 600;
+}
+
+.btn-modify:hover {
+    background-color: rgb(125, 125, 125);
+    color: white;
+}
+
+.btn-filter {
+    background-color: rgb(231, 241, 255);
+    color: rgb(0, 102, 255);
+    font-weight: 600;
+}
+
+.bg-red {
+    background-color: rgb(255, 0, 0);
+    color: white;
+}
+
+input {
+    padding: 5px 10px;
+    border-radius: 100px;
+    border: 1px solid gainsboro;
+    min-width: 400px;
+}
+
+/* SEARCH BAR */
+.search-bar-task {
+    padding: 5px 10px;
+    border-radius: 100px;
+    border: 1px solid gainsboro;
+    min-width: 650px
+}
+
+.search-bar-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+/* FILTRO */
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    max-width: 200px;
+    position: absolute;
+    right: 3%;
+    top: 90px;
+}
+
+.filter-active {
+    background-color: rgb(178, 209, 255);
+}
+
+/* ADD TASK */
+.add-task-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 60px;
+}
+
+/* lista task */
+.list-task-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 95%;
+    margin: 0 auto;
+    padding: 5px 10px;
+    margin-bottom: 15px;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    border-bottom: 1px solid gainsboro;
+}
+
+.completed {
+    color: rgb(160, 160, 160);
+    background-color: rgb(219, 238, 255);
+    border-radius: 5px;
+}
+
+/* CONTEGGIO TASK */
+.container-counter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    position: fixed;
+    bottom: 10px;
+    right: 3%;
+}
+
+.bg-aliceblu {
+    background-color: rgb(210, 234, 255);
+    border-radius: 100px;
+    padding: 8px 20px;
+}
