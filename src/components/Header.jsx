@@ -7,6 +7,8 @@ const Header = () => {
             <nav className="header-container">
                 <Link className="link-header" to={"/task"}>Task</Link>
                 <br />
+                <Link className="link-header" to={"/notes"}>Note</Link>
+                <br />
                 <Link className="link-header" to={"/esercizi"}>Pagina esercizi</Link>
             </nav>
         </div>

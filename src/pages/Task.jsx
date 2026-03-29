@@ -37,6 +37,12 @@ const Task = () => {
             if (filterStatus === "completati") return task.completed;
             if (filterStatus === "da fare") return !task.completed;
             else return true
+        }).sort((taskA, taskB) => {
+            if(taskA.completed !== taskB.completed) {
+                return taskA.completed - taskB.completed
+            } 
+            // se voglio attivare l'ordinamento alfabetico attivo sotto
+            // return taskA.title.localeCompare(taskB.title);
         })
 
     // barra di ricerca task
@@ -72,7 +78,7 @@ const Task = () => {
                 <form onSubmit={searchBar} >
                     <div className="search-bar-container">
                         <input type="text"
-                            className="search-bar-task"
+                            className="search-bar-task search-bar"
                             value={searchText}
                             placeholder="cerca task"
                             onChange={(e) => setSearchText(e.target.value)} />
@@ -96,7 +102,8 @@ const Task = () => {
                         <input type="text"
                             value={newTask}
                             placeholder="aggiungi un task"
-                            onChange={(e) => setNewTask(e.target.value)} />
+                            onChange={(e) => setNewTask(e.target.value)} 
+                            className="search-bar"/>
                         <button className="btn btn-aggiungi">aggiungi</button>
                         <button className="btn btn-remove bg-red" type="button" onClick={() => setTasks(tasks.filter(task => task.completed === false))}>elimina completati</button>
                     </div>
@@ -115,6 +122,7 @@ const Task = () => {
                                             else if (e.key === "Escape") { setEditingTaskId(null), setEditingTaskText("") }
                                         }}
                                         onChange={(e) => setEditingTaskText(e.target.value)}
+                                        className="search-bar"
                                     />
                                     <button className="btn btn-completato" onClick={() => modifyTask(task.id)}>salva</button>
                                 </>

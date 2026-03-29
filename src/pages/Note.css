@@ -1,0 +1,29 @@
+/* CONTAINER */
+.notes-container {
+    display: flex;
+}
+
+.side-bar {
+    width: 30%;
+    min-height: calc(100vh - 80px);
+    background-color: rgb(210, 234, 255);
+    border: 2px solid rgb(188, 217, 242);
+}
+
+/* LISTA DELLE NOTE */
+.note-list-container {
+    border: 2px solid rgb(188, 217, 242);
+    border-radius: 10px;
+    margin: 12px 5px;
+    padding: 10px;
+
+    .note-item {
+        border-bottom: 2px solid rgb(188, 217, 242);
+        padding: 10px 3px;
+    }
+}
+
+.editor-note {
+    width: 70%;
+    background-color: rgb(255, 252, 245);
+}
