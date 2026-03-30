@@ -1,29 +1,85 @@
 /* CONTAINER */
 .notes-container {
     display: flex;
+    gap: 20px;
 }
 
 .side-bar {
     width: 30%;
-    min-height: calc(100vh - 80px);
+    min-height: calc(100vh - 100px);
     background-color: rgb(210, 234, 255);
     border: 2px solid rgb(188, 217, 242);
+    box-shadow: 0 0 8px rgba(149, 180, 208, 0.5);
+    border-radius: 10px;
+    margin: 10px;
+
+    h3 {
+        padding: 10px 20px;
+    }
+}
+
+.search-bar-note {
+    width: 300px;
+    margin-left: 15px;
+    padding: 5px 10px;
+    border-radius: 100px;
+    border: 1px solid gainsboro;
+}
+
+.input:focus {
+    outline: none;
+    box-shadow: 0px 0px 6px rgb(40, 170, 255);
 }
 
 /* LISTA DELLE NOTE */
 .note-list-container {
-    border: 2px solid rgb(188, 217, 242);
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 170px);
+    box-shadow: 0 0 10px rgba(149, 180, 208, 0.7);
     border-radius: 10px;
-    margin: 12px 5px;
+    margin: 12px 12px;
     padding: 10px;
 
     .note-item {
-        border-bottom: 2px solid rgb(188, 217, 242);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid rgb(188, 217, 242, 0.7);
         padding: 10px 3px;
+        cursor: pointer;
+
+        .btn-remove {
+            padding-bottom: 3px;
+            padding-top: 3px;
+        }
     }
 }
 
 .editor-note {
     width: 70%;
-    background-color: rgb(255, 252, 245);
+    background-color: aliceblue;
+    margin-top: 20px;
+
+    .note-item-title {
+        max-width: 400px;
+        padding: 5px 10px;
+        border-radius: 100px;
+        border: 1px solid gainsboro;
+    }
+
+    .note-item-text {
+        border: 1px solid rgb(217, 217, 217);
+        border-radius: 10px;
+        border: 1px solid gainsboro;
+        padding: 7px;
+        min-height: 150px;
+    }
+
+    .editor-note-item {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-right: 10px;
+    }
 }

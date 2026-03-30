@@ -13,6 +13,8 @@
     align-items: center;
     gap: 20px;
     background-color: rgb(210, 234, 255);
+    border-bottom: 2px solid rgb(188, 217, 242);
+    box-shadow: 0 0 8px rgba(149, 180, 208, 0.5);
     padding: 0px 20px;
 }
 
@@ -88,7 +90,12 @@ body {
     color: white;
 }
 
-input {
+.btn-crea {
+    margin-top: 20px;
+    max-width: 50px;
+}
+
+.input-task {
     padding: 5px 10px;
     border-radius: 100px;
     border: 1px solid gainsboro;

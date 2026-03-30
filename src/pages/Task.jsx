@@ -78,7 +78,7 @@ const Task = () => {
                 <form onSubmit={searchBar} >
                     <div className="search-bar-container">
                         <input type="text"
-                            className="search-bar-task search-bar"
+                            className="search-bar-task search-bar input-task"
                             value={searchText}
                             placeholder="cerca task"
                             onChange={(e) => setSearchText(e.target.value)} />
@@ -103,7 +103,7 @@ const Task = () => {
                             value={newTask}
                             placeholder="aggiungi un task"
                             onChange={(e) => setNewTask(e.target.value)} 
-                            className="search-bar"/>
+                            className="search-bar input-task"/>
                         <button className="btn btn-aggiungi">aggiungi</button>
                         <button className="btn btn-remove bg-red" type="button" onClick={() => setTasks(tasks.filter(task => task.completed === false))}>elimina completati</button>
                     </div>
