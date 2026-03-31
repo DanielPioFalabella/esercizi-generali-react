@@ -43,6 +43,10 @@ body {
     font-weight: 600;
 }
 
+.add-note {
+    max-width: 140px;
+}
+
 .btn-remove {
     background-color: rgb(255, 234, 234);
     color: rgb(255, 0, 0);

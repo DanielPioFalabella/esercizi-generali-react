@@ -35,24 +35,45 @@
 .note-list-container {
     display: flex;
     flex-direction: column;
-    min-height: calc(100vh - 170px);
+    min-height: calc(100vh - 195px);
     box-shadow: 0 0 10px rgba(149, 180, 208, 0.7);
     border-radius: 10px;
     margin: 12px 12px;
     padding: 10px;
 
+    .note-item-container {
+        border-bottom: 2px solid rgb(188, 217, 242, 0.7);
+
+        .content {
+            color: rgb(90, 90, 90);
+            font-size: 0.8rem;
+            padding-bottom: 5px;
+            padding-left: 5px;
+        }
+    }
+
     .note-item {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-bottom: 2px solid rgb(188, 217, 242, 0.7);
         padding: 10px 3px;
         cursor: pointer;
 
-        .btn-remove {
+        .btn-remove, .btn-completato {
             padding-bottom: 3px;
             padding-top: 3px;
         }
+
+    .note-item-dx {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+
+        .note-date {
+            color: rgb(90, 90, 90);
+            font-size: 0.8rem;
+        }
+    }
     }
 }
 
