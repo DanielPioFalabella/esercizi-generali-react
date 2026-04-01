@@ -7,6 +7,7 @@ const Note = () => {
     const [selectNoteId, setSelectNoteId] = useState()
     const [searchText, setSearchText] = useState("")
     const [openNotes, setOpenNotes] = useState([])
+    const [darkMode, setDarkMode] = useState(false)
 
     // local storage
     useEffect(() => {
@@ -36,7 +37,7 @@ const Note = () => {
             id: Date.now(),
             title: newNotes.title,
             content: newNotes.content,
-            createAt: new Date(),
+            createdAt: new Date(),
             updatedAt: new Date()
         }
 
@@ -60,17 +61,22 @@ const Note = () => {
 
     // mostrare il content della nota
     const showContent = (id) => {
-        if (openNotes.includes(id)) {
-            setOpenNotes(openNotes.filter(noteId => noteId !== id))
-        } else {
-            setOpenNotes([...openNotes, id])
-        }
+        // if (openNotes.includes(id)) {
+        //     setOpenNotes(openNotes.filter(noteId => noteId !== id))
+        // } else {
+        //     setOpenNotes([...openNotes, id])
+        // }
+
+        setOpenNotes(prev => prev.includes(id) ? prev.filter(noteId => noteId !== id) : [...prev, id])
     }
+
+    // dark mode
+    const toggleDarkMode = () => setDarkMode(!darkMode);
 
 
     return (
         <>
-            <div className="notes-container">
+            <div className={`notes-container ${darkMode ? "dark" : "not-dark"}`}>
                 {/* SIDEBAR */}
                 <div className="side-bar">
                     <h3>Note</h3>
@@ -86,20 +92,20 @@ const Note = () => {
 
                     <div className="note-list-container">
                         {filteredNote.map((note) => (
-                            <div className="note-item-container">
-                                <div className="note-item" key={note.id}>
+                            <div className="note-item-container" key={note.id}>
+                                <div className={`${note.id === selectNoteId ? "actived" : "not-actived"} note-item`}>
                                     <p className={`${note.id === selectNoteId ? "active" : "not-active"}`}
                                         onClick={() => setSelectNoteId(note.id)}>{note.title}
                                     </p>
 
                                     <div className="note-item-dx">
-                                        <p className="note-date">{new Date(note.createAt).toLocaleString()}</p>
+                                        <p className="note-date">{new Date(note.createdAt).toLocaleString().slice(0, 17)}</p>
                                         <button className="btn btn-remove" onClick={() => removeNote(note.id)}>elimina</button>
-                                        <button className="btn btn-completato" onClick={() => showContent(note.id)}>apri</button>
+                                        <button className={`${openNotes.includes(note.id) ? "btn-actived" : "btn-not-active"} btn btn-open`} onClick={() => showContent(note.id)}>apri</button>
                                     </div>
                                 </div>
                                 {openNotes.includes(note.id) && (
-                                    <p className="content">{note.content}</p>
+                                    <p className={`${note.id === selectNoteId ? "actived" : "not-actived"} content`}>{note.content.slice(0, 60)}...</p>
                                 )}
                             </div>
 
@@ -110,6 +116,8 @@ const Note = () => {
 
                 {/* EDITOR NOTE */}
                 <div className="editor-note">
+                    {/* btn dark mode */}
+                    <button className="btn btn-toggle-darkmode" onClick={toggleDarkMode}>{darkMode ? "Light Mode" : "Dark Mode"}</button>
                     <form onSubmit={handleForm}>
                         {/* aggiungere il ternario qui */}
                         <div className="editor-note-item">
